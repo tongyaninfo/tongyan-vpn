@@ -5,6 +5,7 @@ import { ErrorBox, Heading, usePage, useText } from '@/components/common';
 import Records from '@/components/Records';
 import { useVpnRealtimeRefresh } from '../../services/vpn/realtime';
 import { ApiError, api, type Session, timestamp } from '@/services/vpn/api';
+import { formatDecimalTraffic } from '@/services/vpn/traffic';
 
 export function SessionTable({ history = false }: { history?: boolean }) {
   const intl = useIntl();
@@ -33,11 +34,21 @@ export function SessionTable({ history = false }: { history?: boolean }) {
       title: t('started'),
       render: (_, s) => timestamp(s.startedAt, intl.locale),
     },
+    // 数据面按服务端收发计数，服务端接收对应客户端上传。
     {
-      title: t('received'),
-      render: (_, s) => intl.formatNumber(s.bytesReceived),
+      title: t(history ? 'received' : 'sessionUpload'),
+      render: (_, s) =>
+        history
+          ? intl.formatNumber(s.bytesReceived)
+          : formatDecimalTraffic(s.bytesReceived, intl.locale),
     },
-    { title: t('sent'), render: (_, s) => intl.formatNumber(s.bytesSent) },
+    {
+      title: t(history ? 'sent' : 'sessionDownload'),
+      render: (_, s) =>
+        history
+          ? intl.formatNumber(s.bytesSent)
+          : formatDecimalTraffic(s.bytesSent, intl.locale),
+    },
   ];
   if (history)
     columns.push(

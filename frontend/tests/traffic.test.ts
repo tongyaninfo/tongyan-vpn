@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatDecimalTraffic,
   formatTraffic,
   historyRates,
   historyTotals,
@@ -95,5 +96,16 @@ describe('VPN bandwidth samples', () => {
     expect(formatTraffic(8_000_000, 'en-US', true)).toBe('8 Mbit/s');
     expect(formatTraffic(1_048_576, 'en-US')).toBe('1 MiB');
     expect(formatTraffic(0, 'zh-CN', true)).toBe('0 bit/s');
+  });
+  it.each([
+    [0, '0 B'],
+    [999, '999 B'],
+    [1_000, '1 KB'],
+    [1_234_567, '1.23 MB'],
+    [1_000_000_000, '1 GB'],
+    [1_000_000_000_000, '1 TB'],
+    [1_000_000_000_000_000, '1 PB'],
+  ])('formats %i bytes as %s for online sessions', (bytes, expected) => {
+    expect(formatDecimalTraffic(bytes, 'zh-CN')).toBe(expected);
   });
 });

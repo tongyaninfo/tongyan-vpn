@@ -152,6 +152,8 @@ export default {
   ended: '종료 시각',
   received: '수신 바이트',
   sent: '송신 바이트',
+  sessionUpload: '업로드',
+  sessionDownload: '다운로드',
   disconnect: '강제 연결 종료',
   disconnectHint:
     '선택한 세션의 연결을 종료합니다. 사유를 입력하고 확인하세요.',

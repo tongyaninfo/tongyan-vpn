@@ -155,6 +155,8 @@ export default {
   ended: 'Disconnected at',
   received: 'Received bytes',
   sent: 'Sent bytes',
+  sessionUpload: 'Upload',
+  sessionDownload: 'Download',
   disconnect: 'Disconnect',
   disconnectHint: 'This ends the selected session. Enter a reason and confirm.',
   unreported: 'Unavailable',

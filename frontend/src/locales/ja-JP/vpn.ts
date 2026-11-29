@@ -154,6 +154,8 @@ export default {
   ended: '切断日時',
   received: '受信バイト数',
   sent: '送信バイト数',
+  sessionUpload: 'アップロード',
+  sessionDownload: 'ダウンロード',
   disconnect: '強制切断',
   disconnectHint:
     '選択したセッションを切断します。理由を入力して確認してください。',

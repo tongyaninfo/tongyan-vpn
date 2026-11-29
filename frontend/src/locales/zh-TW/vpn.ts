@@ -149,6 +149,8 @@ export default {
   ended: '中斷時間',
   received: '接收位元組',
   sent: '傳送位元組',
+  sessionUpload: '上傳',
+  sessionDownload: '下載',
   disconnect: '強制中斷連線',
   disconnectHint: '將中斷所選工作階段，請填寫原因並確認。',
   unreported: '尚未回報',

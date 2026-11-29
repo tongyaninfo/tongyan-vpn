@@ -116,17 +116,38 @@ export function formatTraffic(
   locale: string,
   rate = false,
 ): string {
-  const units = rate
-    ? ['bit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s']
-    : ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
-  const base = rate ? 1000 : 1024;
-  const index = Math.max(
-    0,
-    Math.min(
-      units.length - 1,
-      Math.floor(Math.log(Math.max(value, 1)) / Math.log(base)),
-    ),
+  return rate
+    ? formatScaledTraffic(
+        value,
+        locale,
+        ['bit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s'],
+        1000,
+      )
+    : formatScaledTraffic(
+        value,
+        locale,
+        ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'],
+        1024,
+      );
+}
+
+export function formatDecimalTraffic(value: number, locale: string): string {
+  return formatScaledTraffic(
+    value,
+    locale,
+    ['B', 'KB', 'MB', 'GB', 'TB', 'PB'],
+    1000,
   );
+}
+
+function formatScaledTraffic(
+  value: number,
+  locale: string,
+  units: readonly string[],
+  base: number,
+): string {
+  let index = 0;
+  while (index < units.length - 1 && value >= base ** (index + 1)) index++;
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: index ? 2 : 0 }).format(value / base ** index)} ${units[index]}`;
 }
 

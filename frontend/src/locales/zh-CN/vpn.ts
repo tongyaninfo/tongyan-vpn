@@ -149,6 +149,8 @@ export default {
   ended: '断开时间',
   received: '接收字节',
   sent: '发送字节',
+  sessionUpload: '上传',
+  sessionDownload: '下载',
   disconnect: '强制下线',
   disconnectHint: '将中断所选会话，请填写原因并确认。',
   unreported: '未上报',

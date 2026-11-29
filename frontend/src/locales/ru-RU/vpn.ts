@@ -155,6 +155,8 @@ export default {
   ended: 'Время отключения',
   received: 'Принято байт',
   sent: 'Отправлено байт',
+  sessionUpload: 'Отправлено',
+  sessionDownload: 'Получено',
   disconnect: 'Отключить',
   disconnectHint:
     'Выбранный сеанс будет завершён. Укажите причину и подтвердите действие.',
