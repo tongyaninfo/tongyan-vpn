@@ -1,0 +1,6 @@
+{
+ "$schema":"./node_modules/@biomejs/biome/configuration_schema.json",
+ "files":{"includes":["config/**","src/**","tests/**","!**/.umi","!**/.umi-production","!**/.umi-test"]},
+ "formatter":{"indentStyle":"space"},"javascript":{"formatter":{"quoteStyle":"single"}},
+ "linter":{"enabled":true,"rules":{"preset":"recommended"}}
+}

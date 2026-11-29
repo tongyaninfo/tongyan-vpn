@@ -1,0 +1,24 @@
+中国底图来源 / China map attribution
+
+文件 / File: client-china.json
+用途 / Purpose: 管理台运行总览中的在线会话流向示意。IP 归属地坐标为近似位置。
+数据版本 / Data release: Natural Earth Vector v5.1.2, 1:10m
+发布页 / Release: https://github.com/nvkelso/natural-earth-vector/releases/tag/v5.1.2
+下载说明 / Downloads: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+使用许可 / License: Public domain — https://www.naturalearthdata.com/about/terms-of-use/
+
+国界和海岸线来自 China POV 版，选取 SOV_A3 为 CH1 的多边形。此版本已包含台湾岛，香港和澳门分别作为同属 CH1 的要素纳入绘制。
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries_chn.geojson
+SHA-256: a13bf5f310fde87bc0a5f994f8ce9bd706cc198d8ee37d221e61c2546b945372
+
+省级边线选取 ADM0_A3 为 CHN 的一级区划要素。
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces_lines.geojson
+SHA-256: 1a1f30ccaaf4cc9c4bde34266f0b8cbb955d3a4cf254b756912255f2ec7c75b6
+
+南海附图使用对应海域的岛屿多边形和 China maritime indicators 补充线段。
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_boundary_lines_maritime_indicator_chn.geojson
+SHA-256: 6d8649e20b41a944937cbca983052c99c74662e681e7551c3936aff40cbfc17b
+
+路径按 1000 × 540 画布预生成。主图采用线性投影 x = 70 + 13.5 × (经度 - 72)，y = 20 + 14 × (54 - 纬度)。
+南海附图采用 x = 782 + 11 × (经度 - 107)，y = 340 + 8.2 × (22 - 纬度)，纬度低于 17.5° 的岛屿与定位标记使用附图。
+路径按 0.20–0.25 画布单位简化，保留小岛轮廓，通常保留一位小数。客户端定位用的覆盖轮廓来自同一套投影后多边形。

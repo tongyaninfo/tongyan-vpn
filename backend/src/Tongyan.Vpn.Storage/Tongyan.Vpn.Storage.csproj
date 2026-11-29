@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <ProjectReference Include="../Tongyan.Vpn.Shared/Tongyan.Vpn.Shared.csproj" />
+  </ItemGroup>
+</Project>

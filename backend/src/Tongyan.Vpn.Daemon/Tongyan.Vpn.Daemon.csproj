@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../frontend/public/assets/brand/tyinfo-logo-horizontal_mini.png" LogicalName="Tongyan.Vpn.Daemon.BrandLogo.png" />
+    <EmbeddedResource Include="../../../frontend/public/assets/brand/tyinfo-logo-transparent.png" LogicalName="Tongyan.Vpn.Daemon.BrandFavicon.png" />
+    <EmbeddedResource Include="../../../frontend/public/assets/brand/tyinfo-favicon.ico" LogicalName="Tongyan.Vpn.Daemon.BrandFavicon.ico" />
+    <EmbeddedResource Include="Resources/client-downloads.js" LogicalName="Tongyan.Vpn.Daemon.ClientDownloads.js" />
+    <EmbeddedResource Include="Resources/client-downloads.css" LogicalName="Tongyan.Vpn.Daemon.ClientDownloads.css" />
+    <EmbeddedResource Include="Resources/download-portal.webp" LogicalName="Tongyan.Vpn.Daemon.DownloadPortal.webp" />
+    <EmbeddedResource Include="Resources/ios-app-store-guide.png" LogicalName="Tongyan.Vpn.Daemon.IosGuide.png" />
+    <ProjectReference Include="../Tongyan.Vpn.Shared/Tongyan.Vpn.Shared.csproj" />
+    <ProjectReference Include="../Tongyan.Vpn.Storage/Tongyan.Vpn.Storage.csproj" />
+    <ProjectReference Include="../Tongyan.Vpn.Protocol/Tongyan.Vpn.Protocol.csproj" />
+    <ProjectReference Include="../Tongyan.Vpn.Session/Tongyan.Vpn.Session.csproj" />
+    <InternalsVisibleTo Include="Tongyan.Vpn.Integration.Tests" />
+    <InternalsVisibleTo Include="Tongyan.Vpn.LocalClientCheck" />
+  </ItemGroup>
+</Project>

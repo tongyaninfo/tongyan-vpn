@@ -1,0 +1,142 @@
+.vpn-client-map-count {
+  font-size: 13px;
+  color: var(--ant-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.vpn-client-map-viewport {
+  position: relative;
+  max-height: 520px;
+  overflow: auto;
+  border-radius: 7px;
+  scrollbar-color: #4b6b86 #101d2d;
+  background-color: #0c1929;
+  background-image:
+    linear-gradient(90deg, #4264881f 1px, transparent 1px),
+    linear-gradient(#4264881f 1px, transparent 1px),
+    radial-gradient(ellipse at 70% 30%, #172c43, transparent 75%);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+
+  &:focus-visible { outline: 2px solid var(--ant-color-primary); outline-offset: 2px; }
+
+  &[data-dragging='true'] .vpn-client-map-scene,
+  &[data-dragging='true'] .vpn-client-map-label { cursor: grabbing; }
+}
+
+.vpn-client-map-scene {
+  position: relative;
+  isolation: isolate;
+  cursor: grab;
+  user-select: none;
+}
+
+.vpn-client-map-canvases {
+  position: sticky;
+  top: 0;
+  left: 0;
+  height: 0;
+  pointer-events: none;
+
+  canvas { position: absolute; inset: 0 auto auto 0; display: block; width: 100%; }
+}
+
+.vpn-client-map-label,
+.vpn-client-map-hub,
+.vpn-client-map-dock {
+  position: absolute;
+  line-height: 1.25;
+  color: #e4f3ff;
+}
+
+.vpn-client-map-label {
+  display: grid;
+  gap: 3px;
+  width: 158px;
+  padding: 4px 7px;
+  border: 1px solid #526e8799;
+  border-radius: 5px;
+  background: #122337f5;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+
+  &:hover, &:focus-visible {
+    z-index: 2;
+    color: white;
+    border-color: #99c9ec;
+    background: #203c55;
+  }
+
+  &:focus-visible { outline: 2px solid #a4dfff; outline-offset: 2px; }
+
+  strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+}
+
+.vpn-client-map-rates {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vpn-client-map-upload { color: var(--ant-color-warning-text); }
+.vpn-client-map-download { color: var(--ant-color-info-text); }
+.vpn-client-map-rates .vpn-client-map-upload { color: #ffbc92; }
+.vpn-client-map-rates .vpn-client-map-download { color: #91e9fb; }
+
+.vpn-client-map-hub,
+.vpn-client-map-dock {
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: #102236e8;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.vpn-client-map-hub {
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translate(12px, -50%);
+  &[data-align='left'] { transform: translate(calc(-100% - 12px), -50%); }
+
+  &[data-marker='true'] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    background: transparent;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.vpn-client-map-dock {
+  transform: translateY(-50%);
+  color: #b1c7db;
+}
+
+.vpn-client-map-footer,
+.vpn-client-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.vpn-client-map-footer {
+  justify-content: space-between;
+  margin-top: 9px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 575px) {
+  .vpn-client-map-viewport { max-height: 360px; }
+}

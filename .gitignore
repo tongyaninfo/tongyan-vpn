@@ -1,0 +1,120 @@
+# 操作系统与编辑器个人状态
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+.vscode/*.local.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.history/
+*.swp
+*.swo
+*~
+
+# 依赖与包管理缓存
+**/node_modules/
+**/.npm/
+**/.pnpm-store/
+**/.yarn/
+
+# .NET 编译、发布与测试输出
+**/[Bb][Ii][Nn]/
+**/[Oo][Bb][Jj]/
+**/artifacts/
+**/publish/
+**/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.binlog
+*.nupkg
+*.snupkg
+**/.nuget/packages/
+
+# 前端构建、缓存与测试产物；生成目录与锁文件策略见 frontend/.gitignore
+**/dist/
+**/dist-*/
+**/.umi/
+**/.umi-*/
+**/.turbopack/
+**/.cache/
+**/.vite/
+**/.vitest/
+**/coverage/
+**/playwright-report/
+**/blob-report/
+**/test-results/
+*.tsbuildinfo
+
+# 运行数据、日志与本地状态；数据库、抓包原件与备份不进入仓库
+**/App_Data/
+**/logs/
+**/run-data/
+**/imports/
+**/exports/
+**/captures/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+**/.local/
+**/.dsh-tasks/
+**/.wrangler/
+
+# 协议抓包与互通测试现场（只允许提交脱敏摘要，不提交原始抓包）
+*.pcap
+*.pcapng
+*.cap
+**/testdata/certs/
+**/testdata/secrets/
+
+# 本地环境与私有配置（示例模板除外）
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+!.env.template
+!.env.*.template
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/appsettings.Private.json
+**/appsettings.*.Private.json
+
+# 证书、密钥与数据库等敏感材料
+*.pfx
+*.p12
+*.key
+*.pem
+*.jks
+*.keystore
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.db.lock
+*.sqlite.lock
+*.sqlite3.lock
+**/notifications-key-protection.bin
+**/notifications-key-protection.bin.*.new
+
+# 免密私钥、TOTP 种子与客户端配置导出
+**/totp-seed-*.json
+**/client-profile-*.xml
+**/qr-*.png
+**/tun-*.conf
+
+# 名单或会话导出与审计导出
+**/session-export-*.csv
+**/audit-export-*.csv
+**/auth-dump-*.json
+
+# 服务器交付台账（含 root 登录口令明文，禁止提交）
+deploy/服务器交付台账.md
+deploy/测试服务器交付台账.md
+deploy/生产服务器交付台账.md

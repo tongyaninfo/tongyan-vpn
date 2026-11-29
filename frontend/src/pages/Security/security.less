@@ -1,0 +1,26 @@
+.security-page > .panel + .panel { margin-top: 16px; }
+.security-page .panel h2 { margin: 0 0 16px; font-size: 16px; }
+.security-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.security-filter .ant-input { width: min(260px, 100%); }
+.audit-filters.security-login-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.security-login-filter-actions { margin-bottom: 16px; }
+.security-raw { white-space: pre-wrap; overflow-wrap: anywhere; }
+.security-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.security-metrics dt { color: var(--vpn-muted); }
+.security-metrics dd { margin: 4px 0 0; font-weight: 600; }
+.security-rule .ant-input-number { width: min(180px, 100%); }
+.security-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+@media (max-width: 760px) {
+  .ant-pro-layout .ant-pro-layout-content:has(.security-page) { padding-inline: 0; }
+  .content-frame:has(.security-page) { padding-inline: 12px; }
+  .security-page > .panel { padding: 16px; }
+  .security-filter label { flex-basis: 100%; }
+  .security-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

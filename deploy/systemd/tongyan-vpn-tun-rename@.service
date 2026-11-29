@@ -1,0 +1,27 @@
+[Unit]
+Description=Tongyan VPN managed TUN rename request
+
+[Service]
+Type=oneshot
+User=root
+Group=tongyan-vpn
+ExecStart=/opt/tongyan-vpn/current/systemd/rename-tun.sh
+ExecStopPost=/opt/tongyan-vpn/current/systemd/rename-tun.sh --recover
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+TimeoutStartSec=9s
+TimeoutStopSec=9s
+UMask=0027
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+PrivateDevices=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tongyan-vpn-tun
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true

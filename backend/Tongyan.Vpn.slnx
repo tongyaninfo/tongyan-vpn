@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="src/Tongyan.Vpn.Shared/Tongyan.Vpn.Shared.csproj" />
+  <Project Path="src/Tongyan.Vpn.Storage/Tongyan.Vpn.Storage.csproj" />
+  <Project Path="src/Tongyan.Vpn.Protocol/Tongyan.Vpn.Protocol.csproj" />
+  <Project Path="src/Tongyan.Vpn.Session/Tongyan.Vpn.Session.csproj" />
+  <Project Path="src/Tongyan.Vpn.Api/Tongyan.Vpn.Api.csproj" />
+  <Project Path="src/Tongyan.Vpn.Daemon/Tongyan.Vpn.Daemon.csproj" />
+  <Project Path="tests/Tongyan.Vpn.Protocol.Tests/Tongyan.Vpn.Protocol.Tests.csproj" />
+  <Project Path="tests/Tongyan.Vpn.Session.Tests/Tongyan.Vpn.Session.Tests.csproj" />
+  <Project Path="tests/Tongyan.Vpn.Api.Tests/Tongyan.Vpn.Api.Tests.csproj" />
+  <Project Path="tests/Tongyan.Vpn.Integration.Tests/Tongyan.Vpn.Integration.Tests.csproj" />
+  <Project Path="tests/Tongyan.Vpn.LocalClientCheck/Tongyan.Vpn.LocalClientCheck.csproj" />
+</Solution>

@@ -1,0 +1,128 @@
+html, body, #root { min-height: 100%; margin: 0; }
+:root {
+  color-scheme: light;
+  --vpn-surface: #fff;
+  --vpn-canvas: #f5f7fa;
+  --vpn-text: #1c2c42;
+  --vpn-muted: #52647a;
+  --vpn-border: #e1e6ee;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --vpn-surface: #191d25;
+  --vpn-canvas: #11151b;
+  --vpn-text: #e4e9f0;
+  --vpn-muted: #aab6c7;
+  --vpn-border: #343d4c;
+}
+body { background: var(--vpn-canvas); color: var(--vpn-text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.content-frame { box-sizing: border-box; width: 100%; min-width: 0; padding: clamp(16px, 2vw, 28px); }
+.content-frame:has(.ant-pro-page-container) { padding: 0; }
+.content-frame[data-width="Fixed"] { max-width: 1200px; margin-inline: auto; }
+.content-frame .panel { box-sizing: border-box; max-width: 100%; min-width: 0; padding: 24px; background: var(--vpn-surface); border: 1px solid var(--vpn-border); border-radius: 8px; }
+.page-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin: 0 0 20px; }
+.page-heading h1 { margin:0; font-size:24px; line-height:1.4; color: var(--vpn-text); }
+.toolbar,.vpn-header-actions { display:flex; align-items:center; gap:8px; }
+.vpn-header-actions { gap:2px; max-width:100%; }
+.vpn-header-actions button { color:inherit; }
+.vpn-account { max-width:180px; }
+.vpn-account > span:last-child { overflow:hidden; text-overflow:ellipsis; }
+.panel > .ant-alert,.ant-modal-body > .ant-alert { margin-bottom:16px; }
+.pager { margin-top:16px; justify-content:flex-end; }
+.pending { padding:42px; text-align:center; color:var(--vpn-muted); }
+.startup-error { max-width:640px; margin:10vh auto; padding:0 16px; }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
+.hint { color:var(--vpn-muted); font-size:13px; }
+.list-values { white-space:pre-line; }
+.settings-form { max-width:650px; }
+.settings-panel .ant-tabs-nav { margin-bottom:24px; }
+.settings-panel .ant-alert { margin-bottom:16px; }
+.settings-facts,.syslog-status {
+  box-sizing:border-box; background:var(--vpn-canvas); border:1px solid var(--vpn-border);
+  border-radius:8px; padding:18px 20px; overflow-wrap:anywhere;
+}
+.settings-facts { display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)); gap:16px 24px; margin:0 0 24px; }
+.settings-facts dt { margin-bottom:4px; color:var(--vpn-muted); font-size:13px; }
+.settings-facts dd { margin:0; color:var(--vpn-text); }
+.settings-facts dd.hint { color:var(--vpn-muted); }
+.settings-panel .ant-input-number { width:100%; }
+.certificate-details { display:grid; gap:16px; overflow-wrap:anywhere; }
+.certificate-details dl,.certificate-details dd,.certificate-details p { margin:0; }
+.certificate-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px; }
+.certificate-header dl { min-width:0; }
+.certificate-details dt { color:var(--vpn-muted); font-size:13px; }
+.certificate-header dd:first-of-type { font-size:20px; font-weight:600; }
+.certificate-section { min-width:0; border:1px solid var(--vpn-border); border-radius:8px; padding:16px 20px; }
+.certificate-section h2 { margin:0 0 14px; font-size:16px; color:var(--vpn-text); }
+.certificate-section dl { display:grid; gap:12px 24px; }
+.certificate-section dl > div { min-width:0; }
+.certificate-section dd { margin-top:2px; }
+.certificate-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:16px; }
+.syslog-panel { display:grid; align-items:start; grid-template-columns:minmax(0,3fr) minmax(260px,2fr); gap:32px; overflow-wrap:anywhere; }
+.syslog-status h2 { margin:0 0 16px; font-size:16px; color:var(--vpn-text); }
+.syslog-controls { min-width:0; }
+.syslog-status .ant-descriptions-item-content { justify-content:flex-end; text-align:end; }
+.syslog-test-result { margin-top:16px; padding-inline-start:14px; border-inline-start:3px solid var(--vpn-border); }
+.monospace { font-family:ui-monospace,monospace; overflow-wrap:anywhere; }
+.vpn-appearance fieldset { border:0; min-width:0; margin:0 0 24px; padding:0; }
+.vpn-appearance legend { font-size:15px; font-weight:600; margin-bottom:12px; color:var(--vpn-text); }
+.vpn-theme-modes,.vpn-theme-colors { display:flex; flex-wrap:wrap; gap:12px; }
+.vpn-theme-modes button { display:grid; justify-items:center; gap:6px; background:transparent; border:0; font:inherit; color:inherit; padding:2px; cursor:pointer; }
+.vpn-preview { position:relative; display:flex; border-radius:4px; overflow:hidden; box-shadow:0 0 0 1px var(--vpn-border); }
+.vpn-preview > .anticon { position:absolute; bottom:3px; right:2px; background:#fff; color:#1849a9; border-radius:50%; padding:1px; font-size:10px; }
+.vpn-theme-colors button { width:26px; height:26px; border:0; border-radius:5px; color:white; cursor:pointer; }
+.vpn-setting-switch { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+@media(max-width:1000px) {
+  .syslog-panel { grid-template-columns:1fr; gap:20px; }
+}
+@media(max-width:680px) {
+  .form-grid { grid-template-columns:1fr; }
+  .content-frame .panel { padding:12px; }
+  /* 设置页只保留一层外边距，手机上把空间留给页签与表单。 */
+  .ant-pro-layout .ant-pro-layout-content:has(.settings-panel) { padding-inline:0; }
+  .content-frame:has(.settings-panel) { padding-inline:12px; }
+  .page-heading { align-items:flex-start; }
+  .vpn-account > span:last-child:not(.ant-avatar) { display:none; }
+  .vpn-account { padding-inline:4px; }
+  .settings-facts { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; padding:14px; }
+  .settings-facts > :first-child { grid-column:1/-1; }
+  .certificate-section { padding:14px; }
+  .syslog-status { padding:14px; }
+}
+@media(max-width:360px) {
+  .content-frame:has(.settings-panel) { padding-inline:8px; }
+}
+
+.audit-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 0 16px; }
+.client-download-settings .download-file { overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .ant-pro-layout .ant-pro-layout-content:has(.client-download-settings) { padding-inline:0; }
+  .content-frame:has(.client-download-settings) { padding-inline:12px; }
+  .client-download-settings .ant-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .client-download-settings .ant-table colgroup { display:none; }
+  .client-download-settings .ant-table tbody { display:block; }
+  .client-download-settings .ant-table .ant-table-row {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px;
+    padding:14px 4px; border-bottom:1px solid var(--vpn-border);
+  }
+  .client-download-settings .ant-table .ant-table-row > td { border:0; padding:0; }
+  .client-download-settings .download-os { grid-column:1; grid-row:1; font-weight:600; }
+  .client-download-settings .download-arch { grid-column:1; grid-row:2; }
+  .client-download-settings .download-source { grid-column:2; grid-row:2; justify-self:end; }
+  .client-download-settings .download-status { grid-column:2; grid-row:1; justify-self:end; }
+  .client-download-settings .download-file, .client-download-settings .download-actions { grid-column:1/-1; }
+}
+.audit-list-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.audit-list-heading h2 { margin: 0; }
+.audit-list-heading small { font-size: 0.65em; font-weight: normal; }
+.session-audit > .panel + .panel { margin-top: 16px; }
+.session-audit details > summary { cursor: pointer; }
+.session-audit details[open] > summary { margin-bottom: 12px; }
+
+.mail-filters { margin-bottom: 20px; }
+.mail-preview { width: 100%; height: min(620px, 65vh); border: 1px solid var(--vpn-border); background: white; }
+.mail-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mail-test { border-top: 1px solid var(--vpn-border); margin-top: 24px; padding-top: 18px; }
+.mail-test .ant-select { min-width: min(260px, 74vw); }
+.mail-rules .ant-form-item { margin-bottom: 12px; }
+.mail-rules .form-grid { margin-top: 18px; }

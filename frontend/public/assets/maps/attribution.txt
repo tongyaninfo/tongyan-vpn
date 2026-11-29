@@ -1,0 +1,28 @@
+世界底图来源 / World map attribution
+
+文件 / File: client-world.json
+用途 / Purpose: 运行概览世界底图，用于示意在线客户端和服务端之间的业务流向。地理位置采用 IP 归属地的近似坐标。
+固定版本 / Version: world-atlas@2.0.2 的 countries-110m.json
+上游 / Upstream: https://github.com/topojson/world-atlas
+源文件 / Source file: https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json
+源文件 SHA-256 / Source SHA-256: 2516c915867c7baf18ddec727aec46c315541a07cfb3d79a6559b05d5e94eee8
+源地图数据 / Underlying map data: Natural Earth, public domain
+Natural Earth 使用条款 / Terms of use: https://www.naturalearthdata.com/about/terms-of-use/
+
+此文件从 TopoJSON 的 land 对象和 countries 对象的共享边界预生成 SVG 路径。视图为 1000 × 456，Natural Earth 1 投影按 Sphere 适配到 [[16, 10], [984, 446]]，输出坐标保留一位小数。浏览器从管理台同源读取该文件。
+
+World Atlas 许可 / ISC license
+
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

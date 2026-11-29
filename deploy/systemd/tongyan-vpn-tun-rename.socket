@@ -1,0 +1,16 @@
+[Unit]
+Description=Tongyan VPN managed TUN rename socket
+
+[Socket]
+ListenStream=/run/tongyan-vpn-tun-rename.sock
+Accept=yes
+SocketUser=tongyan-vpn
+SocketGroup=tongyan-vpn
+SocketMode=0600
+MaxConnections=4
+RemoveOnStop=yes
+# 保持选择文件对服务账号只读。setgid 使启动预检写入的文件继承服务组。
+ExecStartPre=/usr/bin/install -d -m 2750 -o root -g tongyan-vpn /var/lib/tongyan-vpn-tun
+
+[Install]
+WantedBy=sockets.target

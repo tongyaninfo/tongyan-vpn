@@ -1,0 +1,61 @@
+.mcp-console {
+  min-width: 0;
+  .ant-alert { margin-block: 10px 16px; }
+  .ant-tabs-nav { margin-bottom: 20px; }
+  .ant-table-cell { overflow-wrap: anywhere; }
+}
+.mcp-row,.mcp-title,.mcp-retention-fields { display: flex; align-items: center; gap: 10px; }
+.mcp-row { justify-content: space-between; flex-wrap: wrap; }
+.mcp-row h2,.mcp-row h3,.mcp-title h2 { margin: 0; }
+.mcp-row h2 { display: flex; align-items: center; gap: 8px; color: var(--vpn-text); font-size: 17px; }
+.mcp-row h2 .anticon { color: var(--vpn-muted); font-size: 16px; }
+.mcp-row h2 small { font-size: 13px; font-weight: 400; color: var(--vpn-muted); }
+.mcp-section-heading { margin: 22px 0 14px; }
+.mcp-instance,.mcp-retention {
+  border: 1px solid var(--vpn-border); background: var(--vpn-canvas); border-radius: 9px; padding: 16px 20px;
+}
+.mcp-instance { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; }
+.mcp-instance-icon { width: 40px; height: 40px; display: grid; place-items: center; background: var(--vpn-surface); border: 1px solid var(--vpn-border); border-radius: 10px; color: var(--vpn-text); font-size: 21px; }
+.mcp-title { flex-wrap: wrap; gap: 6px 12px; }
+.mcp-title h2 { font-size: 19px; overflow-wrap: anywhere; }
+.mcp-label,.mcp-instance-id { font-size: 12px; color: var(--vpn-muted); }
+.mcp-instance-id,.mcp-key-name code { overflow-wrap: anywhere; }
+.mcp-console code,.mcp-packet pre,.mcp-tree code,.mcp-secret code,.mcp-manual,.mcp-scopes code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.mcp-endpoint { display:flex; align-items:center; flex-wrap:wrap; gap:8px; grid-column: 1/-1; border-top:1px solid var(--vpn-border); padding-top:10px; }
+.mcp-endpoint code,.mcp-long { overflow-wrap:anywhere; }
+.mcp-http-address { display:grid; gap:4px; }
+.mcp-http-address code { overflow-wrap:anywhere; }
+.mcp-key-name { display:grid; gap: 2px; }
+.mcp-key-name strong { font-weight: 550; }
+.mcp-key-name code,.mcp-tree code,.mcp-scopes code { font-size: 11px; color: var(--vpn-muted); }
+.mcp-retention { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; }
+.mcp-retention label { display: block; margin-bottom: 6px; font-weight: 550; }
+.mcp-retention .ant-input-number { width: 98px; }
+.mcp-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px,1fr)); gap: 0 12px; align-items: end; }
+.mcp-filters .ant-form-item { margin-bottom: 12px; }
+.mcp-filters .ant-picker { width:100%; }
+.mcp-date-range { grid-column: span 2; }
+.mcp-filter-actions { grid-column: auto/span 2; }
+.mcp-call-row { cursor:pointer; }
+.mcp-tree { margin-top:10px; padding:12px; max-height:290px; overflow:auto; border:1px solid var(--vpn-border); border-radius:6px; }
+.mcp-tree code { margin-left:5px; }
+.mcp-dependency { display:block; color:var(--vpn-muted); font-size:11px; }
+.mcp-tree .ant-tree-node-content-wrapper { overflow-wrap:anywhere; }
+.mcp-secret,.mcp-packet pre { padding:12px; margin:10px 0 16px; border:1px solid var(--vpn-border); border-radius:8px; background:var(--vpn-canvas); }
+.mcp-secret .ant-typography { margin:0; overflow-wrap:anywhere; }
+.mcp-scopes { padding-left:18px; max-height:48vh; overflow:auto; }
+.mcp-scopes li { padding:4px; }
+.mcp-packet { margin-top:16px; }
+.mcp-packet h3 { margin-bottom:6px; font-size:14px; }
+.mcp-packet pre { white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; max-height:44vh; font-size:12px; }
+.mcp-manual { width:100%; min-height:220px; color:var(--vpn-text); background:var(--vpn-canvas); }
+@media(max-width:700px) {
+  .ant-pro-layout .ant-pro-layout-content:has(.mcp-console) { padding-inline:0; }
+  .content-frame:has(.mcp-console) { padding:10px; }
+  .content-frame .mcp-console .panel { padding:12px; }
+  .mcp-instance { padding:12px; grid-template-columns:auto minmax(0,1fr); }
+  .mcp-switch { grid-column:2; justify-self:start; }
+  .mcp-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mcp-date-range { grid-column:1/-1; }
+  .mcp-retention { padding:12px; }
+}

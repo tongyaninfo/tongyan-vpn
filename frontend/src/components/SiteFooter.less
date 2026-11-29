@@ -1,0 +1,21 @@
+.vpn-site-footer {
+  padding: 20px 16px 24px;
+  text-align: center;
+  a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    &:hover, &:focus-visible { text-decoration: underline; }
+  }
+  img { display: block; object-fit: contain; }
+}
+
+/* 与 IPBan 相同，深色界面给透明横版标识加白底，保留图中的原品牌色。 */
+html[data-theme='dark'] .vpn-site-footer img {
+  background-color: #fff;
+  border-radius: 4px;
+}
