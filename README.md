@@ -2,96 +2,103 @@
 
 > 通研官网：<https://www.tongyaninfo.com/>。通研VPN 是通研信息产品矩阵中的 SSL VPN 产品，当前源码处于 `0.1.0` 开发阶段，对外发布状态以官网产品矩阵为准。
 
-通研VPN（Tongyan VPN）是部署在 Linux 主机上的 SSL VPN 服务端软件。它实现 Cisco AnyConnect（openconnect）协议族的服务端行为，让企业用户用现有 AnyConnect 兼容客户端建立隧道接入内网，并在同一管理台完成账号、证书、地址池、会话与审计管理。产品面向多人同时在线场景，协议实现借鉴 ocserv 的架构思路，但按本仓库的技术基线独立编写。
+通研VPN（Tongyan VPN）是运行在 Linux 上的 SSL VPN 服务端，面向企业远程接入。当前开发版实现了基于 TLS/CSTP 的 IPv4 隧道与本地账号口令认证。管理员可以在 HTTPS 管理台配置账号、用户组和网络策略，并查看在线连接、流量与审计记录。
 
-[文档中心](docs/README.md) · [开发约定](AGENTS.md) · [版本](VERSION) · [变更日志](CHANGELOG.md)
+[部署说明](deploy/README.md) · [管理台说明](frontend/README.md) · [兼容性验收矩阵](docs/spec/AnyConnect兼容性验收矩阵.md) · [开发文档](docs/README.md) · [变更日志](CHANGELOG.md)
 
-> **0.1.0 开发版。** 管理台已实现 HTTPS 证书详情、实时带宽与历史流量查询。macOS 上的 Cisco Secure Client 5.0.00556 已在受控测试主机通过本地口令认证，协商 TLS 1.2 并取得 IPv4 地址。已验证拆分网段、单主机排除及组内 DNS 的实际出口。测试主机已开启 IPv4 转发，双向访问的验证结果见[兼容性验收矩阵](docs/spec/AnyConnect兼容性验收矩阵.md)。
+**当前版本为 0.1.0 开发版。** 客户端接入与转发的实测范围见下文。[源码版本](VERSION)
 
-## 兼容性目标
+## 管理台总览
 
-目标是兼容企业与个人用户实际在用的 AnyConnect 兼容客户端，而不是只完成一次握手：
+运行总览展示在线 VPN 会话的来源分布、近期双向带宽、账号与用户组数量，以及最近会话和操作记录。本文截图由管理台页面渲染，账号、地址、流量和审计记录均为合成演示数据。
 
-| 客户端类别 | 代表客户端 | 平台 |
-| --- | --- | --- |
-| 官方客户端 | Cisco Secure Client / Cisco AnyConnect Secure Mobility Client | Windows、macOS、Linux、iOS、Android |
-| 开源客户端 | OpenConnect CLI | Linux、macOS、Windows（WSL） |
-| 图形客户端 | OpenConnect 图形前端与第三方兼容客户端 | 桌面与移动端 |
+![通研VPN 运行总览，展示统计卡片、实时带宽和客户端分布地图](docs/screenshots/overview.webp)
 
-「兼容」以[AnyConnect 兼容性验收矩阵](docs/spec/AnyConnect兼容性验收矩阵.md)的逐项记录为准。矩阵中标记「未验证」的客户端、版本、认证方式与网络形态，不得在产品说明、官网或交付材料中表述为已支持。
+## 主要功能
 
-## 一期能力（规划）
+### 会话与流量
 
-| 能力 | 规划内容 |
+查看在线连接使用的组、传输通道、客户端来源、VPN 分配地址和双向流量。管理员可以填写原因并确认强制下线。历史查询可按账号和目标 IPv4 定位连接及其访问明细，也可按时间段查看全站或单个账号的流量趋势和合计。[页面使用说明](frontend/README.md#启动与页面)
+
+![在线会话，展示用户组、来源地址、VPN 地址和连接流量](docs/screenshots/sessions.webp)
+
+<details>
+<summary>查看客户端会话审计和历史流量截图</summary>
+
+![客户端会话审计，展示历史连接和访问目标](docs/screenshots/session-audit.webp)
+
+![历史流量查询，展示时间筛选、双向带宽趋势和区间流量](docs/screenshots/traffic.webp)
+
+</details>
+
+### 账号、用户组与网络策略
+
+为账号分配一个或多个用户组，控制多端登录与客户端互访。按组指定 IPv4 地址池、拆分或全量隧道、可访问网段、排除路由、DNS、MTU 和超时。可为用户预留组内静态 IPv4，并通过 CSV 批量导入或导出。[策略设置](frontend/README.md#启动与页面) · [静态 IP 配置](docs/api/README.md#静态-ip-配置)
+
+![编辑用户组，配置地址池、隧道模式、可访问网段、DNS 和 MTU](docs/screenshots/groups.webp)
+
+<details>
+<summary>查看用户管理和静态 IP 配置截图</summary>
+
+![用户管理，展示账号、角色、组成员关系及登录状态](docs/screenshots/users.webp)
+
+![静态 IP 配置，展示用户、所属组和预留 VPN 地址](docs/screenshots/static-ips.webp)
+
+</details>
+
+### 安全与审计
+
+查看 VPN 异常访问和管理后台、VPN 的登录失败记录。按来源 IP 管理封禁，配置账号和来源 IP 的临时锁定，查询管理员操作记录。[安全规则与接口](docs/api/README.md#安全管理)
+
+![安全管理，展示异常访问记录、来源 IP 筛选和事件写入状态](docs/screenshots/security.webp)
+
+### 系统运维与集成
+
+在系统设置中查看 VPN 实际监听状态、管理接入地址和 HTTPS 证书，配置日志留存与 Syslog 转发。运维人员还可管理客户端安装包与下载说明、邮件通知，以及 SQLite 或 JSON 配置备份。[Syslog 转发](docs/spec/Syslog转发与活动事件分级方案.md) · [备份与恢复](docs/api/README.md#设置备份与恢复)
+
+![系统设置，展示 VPN 接入与 HTTPS 管理配置](docs/screenshots/settings.webp)
+
+<details>
+<summary>查看 MCP 服务截图</summary>
+
+管理员可以按工具授权 API Key、复制 Agent 接入指令并查询调用记录。MCP 默认关闭。[MCP 管理与接入](docs/api/README.md#mcp-与外部集成)
+
+![MCP 调用记录，展示工具、来源地址、执行结果和耗时](docs/screenshots/mcp.webp)
+
+</details>
+
+## 部署与首次接入
+
+1. 在已授权的 Linux 主机上按说明安装管理面和数据面。systemd 首装会准备项目专用 TUN，并默认启用 IPv4 出口托管。已有实例换版沿用当前网络模式。[systemd 首次安装](deploy/systemd/README.md#在已授权主机安装) · [IPv4 出口托管](deploy/systemd/README.md#可选的-ipv4-出口托管)
+2. 打开管理 HTTPS 地址。首次访问进入 `/setup`，配置管理员、服务器标题、接入主机与端口，并选择导入服务证书或使用自签名证书。使用自签名证书时，通过可信渠道核对指纹，并在客户端建立信任。[初始化入口与证书说明](backend/README.md#进程入口与参数)
+3. 创建用户组，设置地址池和网络策略，再创建 VPN 账号并分配用户组。拆分隧道须填写允许访问的 IPv4 地址或网段。全量隧道默认允许访问普通 IPv4 目标，排除路由和客户端互访仍按对应策略生效。[用户组与账号设置](frontend/README.md#启动与页面)
+4. 在「平台管理 → 系统管理 → 常规设置」的「VPN 接入」页签确认实际监听端口，复制「VPN 客户端接入地址」。管理 HTTPS 默认端口为 `8443`，VPN 默认端口为 `443`。用浏览器打开 VPN 接入地址可查看客户端下载指引。用客户端连接同一地址，选择用户组并登录，再到「在线会话」核对所选组和 VPN 分配地址。[客户端验收步骤](docs/spec/AnyConnect兼容性验收矩阵.md#七验收记录模板)
+
+## 客户端兼容性
+
+| 已验证场景 | 结果 |
 | --- | --- |
-| 接入协议 | TLS（TCP 443）上的 CSTP 隧道、HTTP/1.1 CONNECT 升级、XML 配置下发；DTLS（UDP 443）作为可选数据通道，按 ADR 决策推进 |
-| 认证 | 本地账号口令 + TOTP、X.509 客户端证书、证书 + 口令两段式；RADIUS 与 LDAP 外接认证 |
-| 授权与网络 | 用户组、IPv4/IPv6 地址池、拆分/全量隧道、DNS 与搜索域、路由与 MTU 下发 |
-| 会话 | 同账号多端接入、在线会话、流量与会话时长、强制下线、会话审计 |
-| 证书 | 服务端证书导入与轮换、客户端证书签发与吊销、吊销列表发布 |
-| 管理台 | 总览、在线会话、用户与组、设备与证书、地址池、策略、审计、日志、系统设置 |
-| 运维 | HTTPS 管理台、SQLite 启动自动迁移、Syslog 转发、邮件通知、systemd 服务化 |
-| 安全 | 认证失败限速与锁定、危险操作二次确认、可靠审计、最小权限运行 |
+| macOS · Cisco Secure Client 5.0.00556 | 本地口令登录后，可在测试组 IPv4 拆分隧道和持久源地址转换下建立 TLS 隧道并双向访问组内 DNS（L2）。 |
+| Alpine Linux · OpenConnect CLI 9.12 | 完成本地口令认证与 CSTP 建连（L1），客户端双向业务转发待验。 |
+| macOS · Cisco Secure Client 5.0.00556（限源 DTLS 试验） | 单会话协商 DTLS 1.2 并完成双向业务（T-02，L2）。常规安装使用 TLS，多会话和切换连续性待验。 |
 
-一期不包含：自研客户端 App、集群与中心管理、多节点漫游、站点到站点隧道、SAML WebSSO、OAuth/OIDC、计费与多租户、Windows 服务端、ocserv 配置与 `occtl` 兼容、Cisco 专有扩展（ISE、AMP、Umbrella、Always-On、Posture）。
+其余平台、认证方式和网络形态按矩阵逐项记录。IPv6、TOTP、RADIUS/LDAP、客户端证书认证与生命周期见一期规划。[兼容性验收矩阵](docs/spec/AnyConnect兼容性验收矩阵.md) · [一期实施方案](docs/spec/一期实施方案.md)
 
-管理员在「平台管理 → 系统管理 → MCP服务」启停实例的 MCP 接口、按工具授权 API Key、复制当前浏览器地址对应的接入指令，并查看调用记录。服务默认关闭。接入同一 Agent 的多套 VPN 以服务器标题展示、稳定实例 ID 核对目标。[接入和管理接口](docs/api/README.md#mcp-与外部集成)
+## 架构与代码目录
 
-## 架构概要（规划）
+`Tongyan.Vpn.Daemon` 负责客户端认证、TLS/CSTP、会话与地址分配、Linux TUN 读写及转发。`Tongyan.Vpn.Api` 提供管理 HTTPS、认证、配置、审计和前端静态资源，经本机 Unix Domain Socket 获取数据面状态与发出管理请求。管理台使用 React 19、Umi Max 和 Ant Design Pro。[完整模块职责与依赖](docs/项目目录规划.md)
 
-```text
- Cisco Secure Client / AnyConnect / OpenConnect
-        │  TCP 443：TLS + HTTP 认证 + CONNECT /CSCOSSLC/tunnel
-        │  UDP 443：DTLS（可选数据通道）
-        ▼
- ┌──────────────────────────────────────────────┐
- │ Tongyan.Vpn.Daemon（数据面，高权限）          │
- │  TLS/DTLS 监听 → 协议编解码 → 会话状态机      │
- │  认证 → 地址分配 → TUN 设备 → 转发与路由      │
- └───────────────┬──────────────────────────────┘
-                 │ 本机 IPC（Unix Domain Socket）
- ┌───────────────▼──────────────────────────────┐
- │ Tongyan.Vpn.Api（控制面，HTTPS）              │
- │  管理 API · 认证 · 审计 · 配置 · wwwroot      │
- └───────────────┬──────────────────────────────┘
-                 │ 同源 HTTPS
-         Ant Design Pro 管理台
-```
-
-| 项目 | 职责 |
+| 目录 | 内容 |
 | --- | --- |
-| `Tongyan.Vpn.Shared` | `ApiResult<T>`、DTO、枚举、IPC 与事件合同 |
-| `Tongyan.Vpn.Protocol` | CSTP 帧、认证报文、XML 配置、DPD 等纯协议逻辑，无 I/O |
-| `Tongyan.Vpn.Session` | 会话状态机、地址池、策略求值，确定性且可回放 |
-| `Tongyan.Vpn.Storage` | SQLite 持久化、迁移、审计与事件仓储 |
-| `Tongyan.Vpn.Daemon` | TLS/DTLS 监听、TUN、转发、通道切换、IPC 服务端 |
-| `Tongyan.Vpn.Api` | HTTPS 管理 API、认证、配置、导出与前端静态文件 |
-
-## 目录结构
-
-```text
-tongyan-vpn/
-├── AGENTS.md             # 根开发约定（先读）
-├── README.md             # 本文件
-├── CHANGELOG.md          # 面向使用者的变更日志
-├── VERSION               # 源码版本
-├── global.json           # .NET SDK 基线
-├── backend/              # .NET 10 解决方案：协议、会话、数据面、管理面
-│   ├── AGENTS.md
-│   ├── README.md
-│   ├── src/Tongyan.Vpn.*
-│   └── tests/
-├── frontend/             # Ant Design Pro 管理台
-│   ├── AGENTS.md
-│   └── README.md
-├── docs/                 # 需求、方案、接口、决策、变更与版本
-├── deploy/               # docker、systemd、windows 部署说明
-└── scripts/              # 只读检查与验证脚本
-```
+| [backend](backend/README.md) | .NET 10 后端解决方案、协议与会话核心、SQLite、两个服务进程及测试 |
+| [frontend](frontend/README.md) | 管理台、页面路由、API 调用及前端测试 |
+| [docs](docs/README.md) | 需求、接口合同、架构决策、变更记录和兼容性验收 |
+| [deploy](deploy/README.md) | Linux 部署、运行参数和验证说明 |
+| [scripts](scripts/README.md) | 文档检查与项目验证脚本 |
 
 ## 本地构建与验证
 
-从仓库根目录运行。先构建管理台，再构建后端，以便将页面随管理 API 一起提供。
+需要 Node.js 22 或更新版本、npm 和 [global.json](global.json) 指定的 .NET 10 SDK。从仓库根目录运行以下命令。先构建管理台，再构建后端，以便管理 API 提供前端静态资源。
 
 ```bash
 npm --prefix frontend ci
@@ -103,59 +110,11 @@ dotnet test backend/Tongyan.Vpn.slnx --no-build
 node scripts/check-docs.mjs
 ```
 
-## 使用流程
+[开发约定](AGENTS.md) · [后端进程入口](backend/README.md#进程入口与参数) · [功能需求清单](docs/spec/功能需求清单.md)
 
-新实例先按 [systemd 部署说明](deploy/systemd/README.md#在已授权主机安装)运行首次安装脚本。脚本安装并启动管理面和数据面，数据面单元准备默认名为 `tongyanvpn0` 的项目专用 TUN。管理员可以在「系统设置 → 隧道网络」保存并应用新名称。
+## 参考与许可
 
-1. 打开管理 HTTPS 入口。首次访问会转到 `/setup`，填写管理员账号、密码、服务器标题（默认「通研VPN」）、管理 HTTPS 端口、VPN 接入端口及客户端连接使用的主机名。向导确认新管理端口能监听后完成初始化，并跳转到新端口的登录页。可上传证书文件和配套的 `.key` 私钥文件，或选择自签名。自签名证书需要通过可信渠道核对指纹并由客户端信任。后续在系统设置更换证书时，上传这两个文件并确认，系统会从新证书识别服务地址。
-2. 使用管理员账号登录并创建用户组。选择「拆分隧道」时，在「可访问网段」填写允许访问的 IPv4 地址或网段。例如 `192.0.2.0` 表示 `192.0.2.0/24`，`192.0.2.1-192.0.2.20,192.0.2.30` 允许第 1 至 20 号和第 30 号地址。留空时该拆分组无法建立隧道。选择「全量隧道」时，文本框固定显示 `0.0.0.0` 并禁止编辑，保存后允许访问全部普通 IPv4 目标（`0.0.0.0/0`）。已有受限全量组在再次保存前使用原策略。「排除路由」继续指定客户端走本地网络的例外，VPN 客户端之间仍受互访开关控制。
-3. 在「平台管理 → 用户管理」创建普通用户并绑定组。「允许多端登录」默认开启。关闭后，该账号在任一组有 VPN 连接时，其他设备都要等它断开才能接入。如果关闭时已有多条连接，等它们全部断开后才能再次接入。管理员需要使用 VPN 时也须分配有效组。只有管理员可登录管理台。
-4. 在系统设置确认 VPN 实际监听端口，打开「在线会话」核对实时查询，之后复制「VPN 客户端接入地址」。管理端口默认为 `8443`，VPN 接入端口默认为 `443`。用浏览器通过 HTTPS 打开接入地址，即可看到系统标题、VPN 简介和连接指引。用 VPN 客户端连接同一地址，按提示选择用户组并输入账号密码。VPN 端口可直接保存并应用。登录后可在「常规设置 → VPN 接入」修改管理 HTTPS 端口，重启管理服务后生效。
-
-日常真机验证使用本机 Cisco Secure Client 连接受控测试主机。部署后，先在系统设置确认 VPN 的实际监听端口，再把「VPN 客户端接入地址」粘贴到 Cisco 客户端，用分配了测试组的账号选组并登录。需要验证转发时，在测试网络就绪后检查客户端分配的隧道地址，并通过隧道访问组策略允许的测试目标。部署、选组登录和隧道转发分别记录。[兼容性验收矩阵](docs/spec/AnyConnect兼容性验收矩阵.md)
-
-VPN 在线会话不设全站或用户组数量上限。开启多端登录的账号可以从多台设备同时接入，每条隧道分别取得所选组的一个可用地址。项目中的 IPv4 `/24` 地址池可分配 253 个地址，`/23` 可分配 509 个地址。扩容时可在「平台管理 → 用户组」设置与现网、其他组均不冲突的更大地址池。
-
-在「平台管理 → 静态 IP 配置」搜索用户及其所属组，为该用户预留一个 VPN IPv4。选择 `198.51.100.0/24` 时，输入框预填 `198.51.100.`。如果将组地址池改为 `203.0.113.0/24`，原先的 `198.51.100.42` 会自动显示为 `203.0.113.42`，新连接按新地址分配，已在线的连接继续使用原租约。允许多端登录时，静态地址由该用户同组的一条连接使用，其他同时在线的设备取得动态地址。管理员可按组、用户名或 IP 筛选配置，也可通过 CSV 批量导入和导出。[格式与校验规则](docs/api/README.md#静态-ip-配置)
-
-两个在线客户端可以用各自分配的 VPN IPv4 地址互访。每条连接以登录时实际选择的用户组为准。以下复选框对新建和从 SQLite v9 升级的用户、用户组均默认勾选。
-
-| 两条连接 | 双向互访条件 |
-| --- | --- |
-| 同组 | 用户组和两个用户均勾选「允许组内互访」。任一项关闭，两个方向均禁止。 |
-| 跨组 | 两个用户均勾选「允许跨组访问」。任一用户关闭，两个方向均禁止。两个组各自的组内互访设置仅管本组。 |
-
-保存设置后，在线连接在下一次授权复核时应用，复核周期为 5 秒。拆分隧道在连接时接收互访所需的地址池路由，开启权限或新增地址池后，缺少相应路由的客户端需重新连接。访问普通内网资源仍按用户组的「可访问网段」判断。
-
-Linux systemd 首装默认启用 **IPv4 出口托管**。服务启动时确认 IPv4 转发已开启。数据面在启动及用户组保存后的后台对账中同步地址池回程路由，并为获准目标做源地址转换。每条新连接由 Linux 路由决定出口及转换后的源地址。已有实例换版沿用现有网络模式。在系统设置的「隧道网络」可查看实际应用结果。[配置、检查与回滚](deploy/systemd/README.md#可选的-ipv4-出口托管)
-
-在「客户端会话审计」选择账号后，可按接入时间、来源 IP 和 VPN 分配 IP 辨认同账号的各端连接。点击该行的「会话详情」查看这条连接访问的目标 IPv4。「平台管理 → 系统设置 → 日志留存」可调整会话和目标访问记录的保留天数。资源明细自 SQLite v5 启用采集后产生。
-
-在「安全管理 → 异常访问」查看公网 VPN 端口的异常请求及协议失败。「安全管理 → 黑名单」提供自动封禁规则、数据面生效状态及手动解封。默认同一来源 IP 在 120 秒内达到 5 次可计数异常时封禁，封禁持续到管理员解除。共享同一出口 IP 的客户端适用同一条封禁。[异常规则和接口](docs/api/README.md#安全管理)
-
-在「安全管理 → 异常登录」筛选管理后台和 VPN 的登录失败记录，分别配置账号和来源 IP 的临时锁定阈值。页面显示提交的账号、来源 IP 归属地和触发锁定时的截止时间。[登录记录和锁定规则](docs/api/README.md#异常登录)
-
-在「系统设置 → 密码策略」可配置最小长度和必需的字符类型。新建账号或提交新密码时使用当前策略，已有密码继续可用。[配置和校验规则](docs/api/README.md#密码策略)
-
-在「系统设置 → Syslog 转发」可保存 UDP、TCP、TLS 或 RELP 目标，再点击「发送测试日志」。可在接收端按页面给出的事件编号核对主机名、应用模块和严重级别。首次启用此功能前默认为关闭，后续升级保留已保存的设置，TLS 默认校验服务器证书。[配置与事件分级](docs/spec/Syslog转发与活动事件分级方案.md)
-
-在「平台管理 → 通知设置」配置 SMTP、邮件主题前缀和运维收件人。保存后可先发测试邮件，再开启登录成功、登录失败、封禁和解封提醒。公网映射端口与本地监听不同时，可在「常规设置 → VPN 接入主机（Host）」填写 `vpn.example.com:14443`，接入地址、安装包链接和新生成的账号通知均使用该公网端口。「用户管理」支持为账号填写邮箱、选择多个组，新增和编辑时默认勾选「保存后发送邮件」。邮件列出接入地址、可用组、账号和密码说明。新建或重置时用户可收到本次密码，发送记录中的正文已脱敏。
-
-在「系统设置 → 客户端配置」可为各系统和指令集填写远程 HTTPS 下载地址，也可上传本地安装包（单文件最大 256 MiB）。本地文件启用后，用户可直接匿名下载。系统按当前 VPN 接入主机和端口生成链接，例如 `https://vpn.example.com/sharefile/client.msi`（443）或 `https://vpn.example.com:1443/sharefile/client.msi`。VPN 首页和新生成的账号通知邮件均展示已启用的版本。首页可自动选版或手动切换，iPhone 和 iPad 用户可按图示在 App Store 搜索「Cisco Secure Client」。[管理台说明](frontend/README.md#启动与页面)
-
-在「系统设置 → 备份与恢复」可创建、下载或导入 SQLite 和 JSON 配置备份，也可按上海时间设置自动备份。两种格式都包含完整的 SMTP 授权码。迁移到新机器时，先完成目标实例的初始化，上传备份并核对预览后确认恢复，再使用备份中的管理员账号登录。目标实例继续使用自己的 HTTPS 证书。[备份内容与恢复规则](docs/api/README.md#设置备份与恢复)
-
-进程入口与配置见[后端说明](backend/README.md)，前端工具见[前端说明](frontend/README.md)。Linux 服务单元和打包命令见[systemd 部署说明](deploy/systemd/README.md)。受控测试主机已验证单来源、单会话的 Cisco DTLS 1.2 双向传输，普通安装默认使用 TLS。产品级多用户 DTLS、IPv6、TOTP、RADIUS/LDAP 与客户端证书生命周期按[一期实施方案](docs/spec/一期实施方案.md)推进。
-
-## 参考与致谢
-
-- Cisco AnyConnect（openconnect）协议族：兼容目标与行为依据，AnyConnect 为 Cisco 的商标。
-- [AnyLink](https://github.com/bjdgyc/anylink) 0.14.4：用户组策略与运维流程的行为参考。
-- [OpenConnect](https://www.infradead.org/openconnect/)：开源客户端，用于互通验证。
-- [ocserv](https://gitlab.com/openconnect/ocserv)：服务端实现，本项目只借鉴其架构与运维思路，不复制其 GPLv2+ 源码。
-
-## 许可
+- AnyConnect 为 Cisco 的商标。Cisco Secure Client 和 OpenConnect 是项目的客户端互通目标。[OpenConnect](https://www.infradead.org/openconnect/)
+- 协议与数据面独立实现，架构与运维形态参考 ocserv，用户组策略与运维流程参考 AnyLink 0.14.4。[ocserv](https://gitlab.com/openconnect/ocserv) · [AnyLink](https://github.com/bjdgyc/anylink)
 
 本仓库以 Apache License 2.0 发布，全文见 [LICENSE](LICENSE)。
-
-[开发约定](AGENTS.md) · [项目目录规划](docs/项目目录规划.md) · [产品规划](docs/spec/产品规划.md) · [功能需求清单](docs/spec/功能需求清单.md) · [一期实施方案](docs/spec/一期实施方案.md)
